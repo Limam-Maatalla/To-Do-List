@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+<style>
+
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(161, 157, 157, 0.164);
+    }
+
+    .todo{
+        height: 600px;
+        width: 90%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: linear-gradient(to right, #00000033, #091516fd);
+        color: white;
+        display: flex;
+        flex-direction: column;
+       
+    }
+    ul{
+        list-style: none;
+        background-color: rgb(127, 136, 255);
+        max-width: 500px; 
+        max-height: 400px;
+        overflow: hidden;
+        border: 10px;
+        border-radius: 20px;
+        padding: 10px;
+        margin-left: 8px;
+    }
+    input{
+        border: none;
+        outline: none;
+        color: black;
+        font-size: 18px;
+        background: rgba(255, 255, 255, 0.226);
+        margin-left: -10px;
+        height: 28px;
+        border-radius: 6px;
+        padding: 6px;
+        transition: 0.5s;
+        
+    }
+    input:hover{
+        scale: 1.1;
+        
+    }
+    .but:hover{
+        color: black;
+        background: none;
+        border: 1px black solid;
+        scale: 1.1;
+
+    }
+    
+    .but{
+        margin-left: 8px;
+        border: none;
+        outline: none;
+        color: rgba(0, 0, 0, 0.63);
+        background-color: white;
+        height: 40px;
+        width: 100px;
+        border-radius: 6px;
+        padding: 6px;
+        transition: 0.5s;
+    }
+    ul li {
+        background: rgba(255, 0, 0, 0.178);
+        margin-top: 4px;
+        padding: 6px;
+        border-radius: 6px;
+        
+    }
+    button{
+        margin-left: 12px;
+        padding: 4px;
+        color: black;
+    }
+    
+</style>
+
+<body>
+
+
+    <div class="todo">
+
+        <head >
+            <h1 style="margin-bottom: 80px;">To Do List</h1>
+        </head>
+
+        <div>
+            <input type="text" id="txt" placeholder="write">
+            <button id="click" class="but">submit</button>
+            <ul id="task">
+            </ul>
+        </div>
+    </div>
+
+    
+</body>
+<script>
+
+   // let butO;
+
+    let tasks = []
+    if(localStorage.tas != null){
+        tasks = JSON.parse(localStorage.tas)
+    }else{
+        tasks = []
+    }
+
+   
+   
+    let inpO = document.getElementById("txt")
+    let tasO = document.getElementById("task")
+    let submit = document.getElementById("click").addEventListener("click", function(){
+
+        
+                
+        
+        if(inpO.value.trim() != ""){
+            tasks.push(inpO.value)
+        }else{}
+        renderTasks()
+        Seveloca()
+        DeleteI()
+
+    })
+            
+        
+    
+
+    
+
+    function DeleteI(){
+    inpO.value = ""
+   }
+
+   function Seveloca(){
+                localStorage.setItem("tas", JSON.stringify(tasks))
+            }
+
+            renderTasks()
+
+   
+    
+
+    function renderTasks() {
+       tasO.innerHTML = ''
+
+
+       
+
+
+        tasks.forEach((task, index) =>{
+            //create Element
+            let liO = document.createElement("li")
+            let texli = document.createTextNode(task)
+            liO.appendChild(texli)
+            tasO.appendChild(liO)
+
+            //create but Delete
+            let butO = document.createElement("button")
+            butO.innerHTML = '<i class="fa-solid fa-trash"></i>'
+            liO.appendChild(butO)
+            tasO.appendChild(liO)
+
+            //create but Elite
+            let eli = document.createElement("button")
+            eli.innerHTML = '<i class="fa-solid fa-pen"></i>'
+            liO.appendChild(eli)
+            tasO.appendChild(liO)
+
+            eli.addEventListener("click",() =>{
+                let newTask = prompt("عدل المهمة:", task)
+             if (newTask !== null && newTask.trim() !== "") {
+                 tasks[index] = newTask
+
+                 renderTasks()
+                 Seveloca()
+             }
+           
+
+            })
+            
+
+            // delete
+            butO.addEventListener("click", () => {
+                tasks.splice(index, 1)
+
+                Seveloca()
+                renderTasks()
+            })   
+        })
+       
+        Seveloca()   
+    }
+
+    renderTasks()
+   
+    
+
+    
+   
+   
+    
+</script>
+</html>
